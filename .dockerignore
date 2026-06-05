@@ -1,0 +1,13 @@
+node_modules
+.next
+.source
+.git
+.idea
+.vscode
+npm-debug.log*
+.DS_Store
+README.md
+.env*.local
+Dockerfile
+.dockerignore
+.gitlab-ci.yml

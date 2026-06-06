@@ -3,7 +3,10 @@
 @import "fumadocs-ui/css/preset.css";
 
 :root {
+  /* --font-geist / --font-geist-mono are injected at runtime by next/font */
+  /*noinspection CssUnresolvedCustomProperty*/
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  /*noinspection CssUnresolvedCustomProperty*/
   --font-mono:
     var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -53,6 +56,17 @@ html {
 #nd-notebook-layout {
   --fd-header-height: 3.5rem;
   --fd-layout-width: 1408px;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) button {
+  cursor: pointer;
+}
+
+@media (width < 768px) {
+  #nd-notebook-layout {
+    /* biome-ignore lint/complexity/noImportantStyles: override fumadocs' inline grid-template shorthand */
+    grid-template-columns: 0 0 minmax(0, 1fr) 0 0 !important;
+  }
 }
 
 html > body[data-scroll-locked] {

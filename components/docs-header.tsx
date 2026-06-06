@@ -2,7 +2,8 @@
 
 import { SidebarTrigger } from "fumadocs-ui/layouts/notebook/slots/sidebar";
 import { Menu } from "lucide-react";
-import { SiteHeader } from "./site-header";
+import { twMerge } from "tailwind-merge";
+import { iconBtn, SiteHeader } from "./site-header";
 
 /**
  * Documentation-specific variant of {@link SiteHeader}.
@@ -22,7 +23,7 @@ export function DocsHeader() {
       mobileTrigger={
         <SidebarTrigger
           aria-label="Toggle sidebar"
-          className="hidden size-9 cursor-pointer place-items-center rounded-lg border border-transparent text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground max-[860px]:grid"
+          className={twMerge(iconBtn, "hidden max-md:grid")}
         >
           <Menu className="size-[18px]" />
         </SidebarTrigger>

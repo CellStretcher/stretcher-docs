@@ -16,8 +16,12 @@ import { githubUrl, navLinks } from "@/lib/shared";
 import { BrandMark } from "./brand-mark";
 import { GithubIcon } from "./github-icon";
 
-/** Shared Tailwind classes for the square icon buttons (theme toggle, repository link). */
-const iconBtn =
+/**
+ * Shared Tailwind classes for the square icon buttons (theme toggle, repository
+ * link, and the mobile hamburger triggers in {@link DocsHeader} and the home
+ * menu). Exported so those triggers stay visually identical to a single source.
+ */
+export const iconBtn =
   "grid size-9 cursor-pointer place-items-center rounded-lg border border-transparent text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground";
 
 /** Props for {@link SiteHeader}, extending the native `header` element props. */
@@ -56,11 +60,11 @@ export function SiteHeader({ mobileTrigger, className }: SiteHeaderProps) {
   return (
     <header
       className={twMerge(
-        "sticky top-0 z-50 h-14 border-b border-fd-border bg-fd-background/80 backdrop-blur-md",
+        "sticky top-0 z-30 h-14 border-b border-fd-border bg-fd-background/80 backdrop-blur-md",
         className,
       )}
     >
-      <div className="mx-auto flex h-full max-w-[1408px] items-center gap-[22px] px-[22px]">
+      <div className="mx-auto flex h-full max-w-[1408px] items-center gap-3 px-4 md:gap-[22px] md:px-[22px]">
         <Link
           className="flex items-center gap-[9px] text-[15px] font-semibold tracking-tight text-fd-foreground"
           href="/"
@@ -69,7 +73,7 @@ export function SiteHeader({ mobileTrigger, className }: SiteHeaderProps) {
           <span>Stretcher</span>
         </Link>
 
-        <nav className="flex items-center gap-1 max-[860px]:hidden">
+        <nav className="flex items-center gap-1 max-md:hidden">
           {navLinks.map((link) => {
             const active = pathname.startsWith(link.href);
             return (
@@ -92,13 +96,13 @@ export function SiteHeader({ mobileTrigger, className }: SiteHeaderProps) {
           <button
             type="button"
             onClick={() => setOpenSearch(true)}
-            className="flex h-9 min-w-[200px] cursor-pointer items-center gap-2 rounded-lg border border-fd-border bg-fd-muted py-0 pl-[11px] pr-2 text-[13.5px] text-fd-muted-foreground transition-colors hover:border-[var(--color-fd-border-strong)] max-[860px]:w-9 max-[860px]:min-w-0 max-[860px]:justify-center max-[860px]:px-0"
+            className="flex h-9 min-w-[200px] cursor-pointer items-center gap-2 rounded-lg border border-fd-border bg-fd-muted py-0 pl-[11px] pr-2 text-[13.5px] text-fd-muted-foreground transition-colors hover:border-[var(--color-fd-border-strong)] max-md:w-9 max-md:min-w-0 max-md:justify-center max-md:px-0"
           >
             <Search className="size-4 shrink-0" />
-            <span className="flex-1 text-left max-[860px]:hidden">
+            <span className="flex-1 text-left max-md:hidden">
               Search documentation…
             </span>
-            <span className="rounded-[5px] border border-fd-border bg-fd-background px-1.5 py-px font-mono text-[11px] text-fd-muted-foreground max-[860px]:hidden">
+            <span className="rounded-[5px] border border-fd-border bg-fd-background px-1.5 py-px font-mono text-[11px] text-fd-muted-foreground max-md:hidden">
               ⌘K
             </span>
           </button>

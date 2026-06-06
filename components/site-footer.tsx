@@ -13,7 +13,7 @@ import { GithubIcon } from "./github-icon";
 export function SiteFooter() {
   return (
     <footer className="mt-10 border-t border-fd-border">
-      <div className="mx-auto flex max-w-[1408px] flex-wrap items-center justify-between gap-4 px-[22px] py-8 text-[13px] text-fd-muted-foreground">
+      <div className="mx-auto flex max-w-[1408px] flex-col items-center gap-4 px-[22px] py-8 text-[13px] text-fd-muted-foreground sm:flex-row sm:justify-between">
         <div className="flex items-center gap-[9px] font-medium text-fd-foreground">
           <BrandMark className="size-[22px] rounded-md" />
           <span>Stretcher</span>

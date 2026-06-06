@@ -1,5 +1,6 @@
 import { DocsLayout } from "fumadocs-ui/layouts/notebook";
 import { DocsHeader } from "@/components/docs-header";
+import { DocsSidebarBanner } from "@/components/docs-sidebar-banner";
 import { baseOptions } from "@/lib/layout.shared";
 import { source } from "@/lib/source";
 
@@ -19,6 +20,8 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
       {...baseOptions()}
       nav={{ mode: "top" }}
       slots={{ header: DocsHeader }}
+      tabs={false}
+      sidebar={{ banner: <DocsSidebarBanner /> }}
     >
       {children}
     </DocsLayout>

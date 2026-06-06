@@ -16,14 +16,13 @@ export const githubUrl = "https://github.com/CellStretcher";
 /**
  * Primary navigation links shown in the header and footer.
  *
- * Each entry has a display `label` and a destination `href`.
- *
- * TODO: repoint to the dedicated guide sections once they are authored
- * (currently only content/docs/index.mdx and content/docs/test.mdx exist).
+ * Each entry has a display `label` and a destination `href`. The Developer
+ * Guide link lands on the developer guide overview, where readers choose
+ * between the API and UI introductions.
  */
 export const navLinks = [
-  { label: "User Guide", href: "/docs" },
-  { label: "Developer Guide", href: "/docs" },
+  { label: "User Guide", href: "/docs/user-guide" },
+  { label: "Developer Guide", href: "/docs/developer-guide" },
 ];
 
 /**

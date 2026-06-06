@@ -1,16 +1,39 @@
 import { RootProvider } from "fumadocs-ui/provider/next";
 import "./global.css";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
 
-const inter = Inter({
+/** Geist sans-serif font, exposed as the `--font-geist` CSS variable. */
+const geist = Geist({
   subsets: ["latin"],
+  variable: "--font-geist",
 });
 
+/** Geist monospace font, exposed as the `--font-geist-mono` CSS variable. */
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
+
+/**
+ * Root layout. Establishes the document shell, registers the application fonts,
+ * wraps the content in the fumadocs provider, and renders the global footer on
+ * every page.
+ *
+ * @param props - Layout props.
+ * @param props.children - The active route's content.
+ * @returns The document shell.
+ */
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={inter.className} suppressHydrationWarning>
-      <body className="flex flex-col min-h-screen">
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="flex flex-col min-h-screen font-sans">
         <RootProvider>{children}</RootProvider>
+        <SiteFooter />
       </body>
     </html>
   );

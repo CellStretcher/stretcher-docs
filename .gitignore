@@ -135,6 +135,9 @@ Temporary Items
 /.next/
 /out/
 
+# fumadocs-mdx generated collections
+/.source/
+
 # production
 /build
 

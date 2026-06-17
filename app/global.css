@@ -49,13 +49,11 @@
   --color-fd-primary-foreground: hsl(220 40% 8%);
 }
 
-html {
-  scrollbar-gutter: stable;
-}
-
 #nd-notebook-layout {
   --fd-header-height: 3.5rem;
   --fd-layout-width: 1408px;
+  --fd-docs-height: calc(100dvh - 6rem);
+  flex-grow: 1;
 }
 
 :is(#nd-sidebar, #nd-sidebar-mobile) button {
@@ -66,6 +64,24 @@ html {
   #nd-notebook-layout {
     /* biome-ignore lint/complexity/noImportantStyles: override fumadocs' inline grid-template shorthand */
     grid-template-columns: 0 0 minmax(0, 1fr) 0 0 !important;
+  }
+}
+
+@media (width < 640px) {
+  #nd-notebook-layout {
+    --fd-docs-height: calc(100dvh - 8.5rem);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1407px) {
+  #nd-notebook-layout {
+    /* --fd-sidebar-col / --fd-toc-width are injected at runtime by fumadocs */
+    /*noinspection CssUnresolvedCustomProperty*/
+    grid-template-columns:
+      minmax(0, 1fr) var(--fd-sidebar-col) minmax(30rem, 2fr)
+      var(--fd-toc-width)
+      /* biome-ignore lint/complexity/noImportantStyles: override fumadocs' inline grid-template shorthand */
+      minmax(0, 1fr) !important;
   }
 }
 

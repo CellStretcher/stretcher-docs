@@ -21,7 +21,7 @@ export default function Layout({ children }: LayoutProps<"/docs">) {
       nav={{ mode: "top" }}
       slots={{ header: DocsHeader }}
       tabs={false}
-      sidebar={{ banner: <DocsSidebarBanner /> }}
+      sidebar={{ banner: DocsSidebarBanner }}
     >
       {children}
     </DocsLayout>

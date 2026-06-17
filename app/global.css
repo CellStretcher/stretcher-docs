@@ -69,6 +69,14 @@ html {
   }
 }
 
+@media (min-width: 768px) and (max-width: 1407px) {
+  #nd-notebook-layout {
+    /* --fd-sidebar-col / --fd-toc-width are injected at runtime by fumadocs */
+    /*noinspection CssUnresolvedCustomProperty*/
+    grid-template-columns: minmax(0, 1fr) var(--fd-sidebar-col) minmax(30rem, 2fr) var(--fd-toc-width) minmax(0, 1fr) !important;
+  }
+}
+
 html > body[data-scroll-locked] {
   /* biome-ignore lint/complexity/noImportantStyles: override scroll-lock library inline styles to prevent layout shift */
   margin-right: 0 !important;

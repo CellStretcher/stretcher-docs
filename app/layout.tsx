@@ -1,7 +1,20 @@
 import { RootProvider } from "fumadocs-ui/provider/next";
 import "./global.css";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
+
+/**
+ * Site-wide metadata. The title template prefixes each page's own title with
+ * the site name (for example "Stretcher Docs | Installation"), while pages
+ * without a title fall back to the bare site name.
+ */
+export const metadata: Metadata = {
+  title: {
+    template: "Stretcher Docs | %s",
+    default: "Stretcher Docs",
+  },
+};
 
 /** Geist sans-serif font, exposed as the `--font-geist` CSS variable. */
 const geist = Geist({

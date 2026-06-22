@@ -1,0 +1,9 @@
+{
+  "title": "Editor",
+  "pages": [
+    "index",
+    "building-protocols",
+    "managing-protocols",
+    "previewing-protocols"
+  ]
+}

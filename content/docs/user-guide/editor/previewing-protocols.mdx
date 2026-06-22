@@ -1,0 +1,43 @@
+---
+title: Previewing Protocols
+description: Visualize a protocol's timeline before running it on the device.
+---
+
+After selecting a protocol, each of its steps is used to construct a preview graph of the protocol. The graph updates in
+real time whenever you change the protocol.
+
+## Reading the graph
+
+You can hover over any point to see the time at which its stretch value is reached after starting the protocol. You can
+also scroll to zoom further into the protocol for a more detailed view.
+
+<figure>
+
+![Protocol preview graph](/images/editor/protocol_detail_far.png)
+
+<figcaption>The full preview graph of a protocol.</figcaption>
+
+</figure>
+
+<figure>
+
+![Zoomed protocol preview graph](/images/editor/protocol_detail_zoomed.png)
+
+<figcaption>The preview graph zoomed in for a more detailed view.</figcaption>
+
+</figure>
+
+## Setting the 100% reference
+
+If your protocol looks like the image below, you need to set the 100% reference so the software can convert the percent
+values into real values. Without this reference, the graph cannot calculate the actual times and positions. The reference
+is set using the [100% reference](/docs/user-guide/home/manual-controls#100-reference) in the manual controls on the home
+tab.
+
+<figure>
+
+![Protocol without a 100% reference](/images/editor/protocol_no_100_set.png)
+
+<figcaption>A protocol shown without a 100% reference set.</figcaption>
+
+</figure>

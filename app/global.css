@@ -49,6 +49,23 @@
   --color-fd-primary-foreground: hsl(220 40% 8%);
 }
 
+/* Scroll-into-view entrance animation, toggled by the <Reveal> component. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 #nd-notebook-layout {
   --fd-header-height: 3.5rem;
   --fd-layout-width: 1408px;

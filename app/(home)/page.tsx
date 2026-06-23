@@ -36,8 +36,7 @@ const features: {
   },
   {
     title: "Manual controls",
-    description:
-      "Move and operate the stretcher manually.",
+    description: "Move and operate the stretcher manually.",
     href: "/docs/user-guide/home/manual-controls",
     icon: Move,
   },
@@ -50,22 +49,19 @@ const features: {
   },
   {
     title: "Run & validate",
-    description:
-      "Select, validate and run a protocol on the device.",
+    description: "Select, validate and run a protocol on the device.",
     href: "/docs/user-guide/home/running-protocols",
     icon: CircleCheck,
   },
   {
     title: "Saved points",
-    description:
-      "Save, manage and jump to stored positions on the membrane.",
+    description: "Save, manage and jump to stored positions on the membrane.",
     href: "/docs/user-guide/home/saved-points",
     icon: MapPin,
   },
   {
     title: "Guided setup",
-    description:
-      "Connect a device, initialize it and align the microscope.",
+    description: "Connect a device, initialize it and align the microscope.",
     href: "/docs/user-guide/getting-started/setup-device",
     icon: PlugZap,
   },
@@ -159,9 +155,9 @@ export default function HomePage() {
             Everything you need to experiment
           </h2>
           <p className="mt-3 text-fd-muted-foreground">
-            From the first connection to a finished run, StretcherUI covers every
-            step. Set up the device, build and validate protocols,
-            control the stretcher manually and keep track of interesting points.
+            From the first connection to a finished run, StretcherUI covers
+            every step. Set up the device, build and validate protocols, control
+            the stretcher manually and keep track of interesting points.
           </p>
         </Reveal>
 

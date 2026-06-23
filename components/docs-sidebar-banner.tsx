@@ -30,7 +30,10 @@ export function DocsSidebarBanner({
   return (
     <div
       {...props}
-      className={twMerge("flex flex-col gap-3 p-4 pb-2 empty:hidden", className)}
+      className={twMerge(
+        "flex flex-col gap-3 p-4 pb-2 empty:hidden",
+        className,
+      )}
     >
       {children}
       <Link

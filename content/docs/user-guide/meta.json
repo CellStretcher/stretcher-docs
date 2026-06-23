@@ -1,5 +1,12 @@
 {
   "title": "User Guide",
   "root": true,
-  "pages": ["index"]
+  "pages": [
+    "index",
+    "getting-started",
+    "home",
+    "editor",
+    "settings",
+    "miscellaneous"
+  ]
 }

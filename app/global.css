@@ -49,13 +49,28 @@
   --color-fd-primary-foreground: hsl(220 40% 8%);
 }
 
-html {
-  scrollbar-gutter: stable;
+/* Scroll-into-view entrance animation, toggled by the <Reveal> component. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 #nd-notebook-layout {
   --fd-header-height: 3.5rem;
   --fd-layout-width: 1408px;
+  --fd-docs-height: calc(100dvh - 6rem);
+  flex-grow: 1;
 }
 
 :is(#nd-sidebar, #nd-sidebar-mobile) button {
@@ -66,6 +81,29 @@ html {
   #nd-notebook-layout {
     /* biome-ignore lint/complexity/noImportantStyles: override fumadocs' inline grid-template shorthand */
     grid-template-columns: 0 0 minmax(0, 1fr) 0 0 !important;
+  }
+}
+
+@media (width < 640px) {
+  #nd-notebook-layout {
+    --fd-docs-height: calc(100dvh - 8.5rem);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1407px) {
+  #nd-notebook-layout {
+    /* --fd-sidebar-col / --fd-toc-width are injected at runtime by fumadocs */
+    /*noinspection CssUnresolvedCustomProperty*/
+    grid-template-columns:
+      0 var(--fd-sidebar-col) minmax(0, 1fr)
+      var(--fd-toc-width)
+      /* biome-ignore lint/complexity/noImportantStyles: override fumadocs' inline grid-template shorthand */
+      0 !important;
+  }
+
+  #nd-page > * {
+    /* biome-ignore lint/complexity/noImportantStyles: override fumadocs' utility max-width */
+    max-width: none !important;
   }
 }
 

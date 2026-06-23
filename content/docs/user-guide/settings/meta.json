@@ -1,0 +1,10 @@
+{
+  "title": "Settings",
+  "pages": [
+    "index",
+    "saving-changes",
+    "general",
+    "danger-settings",
+    "shortcuts"
+  ]
+}

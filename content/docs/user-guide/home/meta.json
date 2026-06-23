@@ -1,0 +1,10 @@
+{
+  "title": "Home",
+  "pages": [
+    "index",
+    "visualization",
+    "manual-controls",
+    "running-protocols",
+    "saved-points"
+  ]
+}

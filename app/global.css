@@ -95,10 +95,15 @@
     /* --fd-sidebar-col / --fd-toc-width are injected at runtime by fumadocs */
     /*noinspection CssUnresolvedCustomProperty*/
     grid-template-columns:
-      minmax(0, 1fr) var(--fd-sidebar-col) minmax(30rem, 2fr)
+      0 var(--fd-sidebar-col) minmax(0, 1fr)
       var(--fd-toc-width)
       /* biome-ignore lint/complexity/noImportantStyles: override fumadocs' inline grid-template shorthand */
-      minmax(0, 1fr) !important;
+      0 !important;
+  }
+
+  #nd-page > * {
+    /* biome-ignore lint/complexity/noImportantStyles: override fumadocs' utility max-width */
+    max-width: none !important;
   }
 }
 
